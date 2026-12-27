@@ -1,0 +1,24 @@
+# .github/workflows/indexnow.yml
+name: Avisar a Bing
+
+on:
+  status:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    name: IndexNow
+    if: >-
+      github.event.context == 'Vercel' &&
+      github.event.state == 'success' &&
+      contains(github.event.branches.*.name, 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/indexnow.mjs
