@@ -61,8 +61,9 @@ La dirección oficial es `https://morseo.site`, sin www (`SITE_URL` en
   frecuentes de los dos idiomas en un solo archivo.
 - `lib/seo.ts`: título, descripción, dirección oficial (canonical), idiomas
   (hreflang) y la ficha JSON-LD (WebApplication + preguntas frecuentes).
-- `npm run indexnow`: le avisa a Bing de las 6 páginas. Se corre a mano cuando
-  Vercel termina de publicar un cambio.
+- `npm run indexnow`: le avisa a Bing de las 6 páginas. Lo hace solo
+  `.github/workflows/indexnow.yml` cuando Vercel termina de publicar un cambio;
+  a mano solo hace falta para repetir el aviso.
 - `opengraph-image.tsx` en cada página: la tarjeta al compartir el enlace.
 - `lib/content/*`: los textos que leen los buscadores, en inglés y español.
 
